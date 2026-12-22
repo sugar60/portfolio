@@ -7,6 +7,7 @@ const projects = [
   { name: 'Redux Todo App', description: 'A task manager using Redux for state management.', repo: 'redux-todo-app', live: 'https://redux-todo-app-two-chi.vercel.app', art: 'tasks' },
   { name: 'Login Screen', description: 'A responsive login interface.', repo: 'loginscreen', live: 'https://loginscreen-alpha.vercel.app', art: 'login' },
   { name: 'Portfolio', description: 'A personal developer portfolio website.', repo: 'portfolio', live: 'https://portfolio-for-myself1.vercel.app', art: 'portfolio' },
+  { name: 'Learning', description: 'A collection of HTML learning exercises and practice work.', repo: 'learning', live: 'https://learning-smoky-sigma.vercel.app/', art: 'learning' },
 ];
 const links = [['Home', 'home'], ['About', 'about'], ['Work', 'work'], ['Contact', 'contact']];
 
@@ -70,7 +71,7 @@ export default function App() {
         <p className="index">02 / Selected projects</p><h2>work.</h2>
         <div className="project-grid">{projects.map((p, i) => <article className="project" key={p.repo}>
           <ProjectArt type={p.art}/><div className="project-info"><span className="project-number">0{i + 1}</span><h3>{p.name}</h3><p>{p.description}</p>
-          <div className="project-links"><a href={p.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a><a href={'https://github.com/sugar60/' + p.repo} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a></div></div>
+          <div className="project-links">{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a>}<a href={'https://github.com/sugar60/' + p.repo} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a></div></div>
         </article>)}</div>
       </section>
       <section className="section wrap contact reveal" id="contact"><p className="index">03 / Contact</p><h2>let’s talk.</h2><p>Have a project or opportunity in mind?</p><a className="button" href={'mailto:' + portfolioData.personal.email}>Email me <ArrowUpRight size={16}/></a></section>
