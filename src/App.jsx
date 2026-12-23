@@ -37,6 +37,11 @@ function ProjectArt({ type }) {
 
 export default function App() {
   const [menu, setMenu] = useState(false);
+  const [opening, setOpening] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setOpening(false), 1900);
+    return () => window.clearTimeout(timer);
+  }, []);
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) return;
@@ -46,7 +51,11 @@ export default function App() {
     elements.forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  return <div className="site" id="home">
+  return <div className={opening ? 'site opening-active' : 'site'} id="home">
+    {opening && <div className="opening" aria-hidden="true">
+      <div className="opening-fill" />
+      <img className="opening-mark" src="/opening-logo.svg" alt="" />
+    </div>}
     <header className="header wrap">
       <a className="brand" href="#home">Sayma<span>.</span></a>
       <button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>

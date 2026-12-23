@@ -96,3 +96,25 @@ h3 { margin: 0 0 12px; letter-spacing: -.04em; }
     50% { transform: rotate(25deg) scale(1.2); }
   }
 }
+
+.opening { position: fixed; inset: 0; z-index: 100; pointer-events: none; display: grid; place-items: center; animation: opening-exit 1.85s ease forwards; }
+.opening-active > header, .opening-active > main, .opening-active > footer { visibility: hidden; }
+.opening-fill { position: absolute; inset: 0; background: #f0e77c; clip-path: circle(0 at center); animation: opening-expand 1.85s cubic-bezier(.65, 0, .2, 1) forwards; }
+.opening-mark { position: relative; width: 76px; height: 76px; animation: opening-mark 1.85s ease forwards; }
+@keyframes opening-expand {
+  0%, 20% { clip-path: circle(0 at center); }
+  70%, 100% { clip-path: circle(75vmax at center); }
+}
+@keyframes opening-mark {
+  0% { transform: scale(.65) rotate(-12deg); opacity: 0; }
+  20% { transform: scale(1) rotate(0); opacity: 1; }
+  55% { transform: scale(1.12); opacity: 1; }
+  75%, 100% { transform: scale(.85); opacity: 0; }
+}
+@keyframes opening-exit {
+  0%, 76% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening { display: none; }
+}
