@@ -37,6 +37,12 @@ function ProjectArt({ type }) {
 
 export default function App() {
   const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    if (!menu) return;
+    const closeOnEscape = event => { if (event.key === 'Escape') setMenu(false); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menu]);
   const [opening, setOpening] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     const timer = window.setTimeout(() => setOpening(false), 1900);
@@ -59,6 +65,7 @@ export default function App() {
     <header className="header wrap">
       <a className="brand" href="#home">Sayma<span>.</span></a>
       <button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
+      <button className={menu ? 'menu-backdrop active' : 'menu-backdrop'} aria-label="Close navigation" tabIndex={-1} onClick={() => setMenu(false)} />
       <nav className={menu ? 'nav open' : 'nav'} aria-label="Main navigation">{links.map(([label, id]) => <a key={id} href={'#' + id} onClick={() => setMenu(false)}>{label}</a>)}<a href={portfolioData.personal.resumeUrl} target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Resume</a></nav>
       <a className="social" href={portfolioData.personal.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={21}/></a>
     </header>
