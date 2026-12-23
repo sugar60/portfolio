@@ -61,7 +61,10 @@ h3 { margin: 0 0 12px; letter-spacing: -.04em; }
 .project-info h3 { font-size: 24px; margin: 5px 0; }
 .project-info p { margin: 0 0 18px; line-height: 1.5; }
 .project-links a { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.contact .button { margin-top: 20px; }
+.contact-details { display: flex; flex-wrap: wrap; gap: 24px 64px; margin: 0; }
+.contact-details dt { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #59551f; }
+.contact-details dd { margin: 4px 0 0; font-size: 18px; overflow-wrap: anywhere; }
+.contact-details a { text-decoration: underline; text-underline-offset: 3px; }
 .footer { border-top: 1px solid #c2b876; display: flex; justify-content: space-between; padding-block: 24px; font-size: 14px; }
 .visible { animation: arrive .65s ease both; }
 @keyframes arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }

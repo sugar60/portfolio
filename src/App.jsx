@@ -74,7 +74,13 @@ export default function App() {
           <div className="project-links">{p.live && <a href={p.live} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a>}<a href={'https://github.com/sugar60/' + p.repo} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a></div></div>
         </article>)}</div>
       </section>
-      <section className="section wrap contact reveal" id="contact"><p className="index">03 / Contact</p><h2>let’s talk.</h2><p>Have a project or opportunity in mind?</p><a className="button" href={'mailto:' + portfolioData.personal.email}>Email me <ArrowUpRight size={16}/></a></section>
+      <section className="section wrap contact reveal" id="contact">
+        <p className="index">03 / Contact</p><h2>contact.</h2>
+        <dl className="contact-details">
+          <div><dt>Email</dt><dd>{portfolioData.personal.email}</dd></div>
+          <div><dt>GitHub</dt><dd><a href={portfolioData.personal.github} target="_blank" rel="noreferrer">github.com/sugar60</a></dd></div>
+        </dl>
+      </section>
     </main>
     <footer className="wrap footer"><span>© {new Date().getFullYear()} Sayma</span><a href="#home">Back to top ↑</a></footer>
   </div>;
